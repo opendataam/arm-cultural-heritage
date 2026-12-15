@@ -3,6 +3,9 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 *.tmp
+.venv/
+build/
+.tmp_dagster_home*/
 
 # Downloaded third-party files and HTTP caches: keep manifests and reports only
 output/goskatalog_images*/*/
