@@ -6,3 +6,10 @@ __pycache__/
 .venv/
 build/
 .tmp_dagster_home*/
+
+# Downloaded third-party files and HTTP caches: keep manifests and reports only
+output/goskatalog_images*/*/
+output/goskatalog_images*/api_records.jsonl
+output/*_files*/files/
+output/*/cache/
+*.part
