@@ -20,6 +20,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - End-to-end tests for thematic assignments, unclassified records, person confirmation, false substrings, confirmed-only input, the Europeana and NEB importers, rights filtering, and truncated downloads.
 - Tagging methodology, Europeana/NEB methodology, and technical specification for the Armeniana web portal.
 - `.gitignore` rules that keep downloaded images, files, and HTTP caches out of Git.
+- Thematic collection builder `scripts/extract_collection.py` with `confirmed` and `candidate` tiers, regional museum candidate rules, manual labels, and a review listing.
+- Hamshen Armenians collection: 14 multilingual terms, 78 manual labels, and a full-corpus result with 63 confirmed and 155 candidate records.
+- Collection format documentation in `docs/collections.md` and end-to-end collection tests.
 
 ## [1.0.0] - 2026-10-31
 

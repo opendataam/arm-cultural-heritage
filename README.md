@@ -56,6 +56,26 @@ python3 scripts/tag_armeniana.py \
 
 See the [tagging methodology and data dictionary](docs/armeniana_tagging.md) and the [technical specification for the Armeniana web portal](docs/armeniana_website_spec.md). The 86,714 ambiguous Goskatalog candidates are not included in the website's initial confirmed dataset.
 
+## Thematic collections
+
+Thematic collections mark subsets of the corpus with their own terms, candidate rules, and manual labels. They do not change `data/terms.csv` or the published Armenia extraction. The format is documented in [`docs/collections.md`](docs/collections.md).
+
+The first collection, [`output/goskatalog/collections/hamshen/`](output/goskatalog/collections/hamshen/), covers Hamshen Armenians and their culture:
+
+| Tier | Records | Meaning |
+| --- | ---: | --- |
+| `confirmed` | 63 | Explicit Hamshen terms such as `армяне амшенские`, `хемшины`, `Луйс Амшени`, or a manual `relevant` label |
+| `candidate` | 155 | Armenian records from Sochi, Adler, Khosta, Lazarevskoye, and Tuapse museums, plus manual `review` labels |
+
+Three confirmed records, issues of the Sochi newspaper «Луйс Амшени», are missing from the Armenia extraction because the main registry has no Hamshen terms. Candidates are not confirmed Hamshen material and require manual review.
+
+```bash
+python3 scripts/extract_collection.py \
+  --collection data/collections/hamshen \
+  --input /path/to/goskatalog/data.parquet \
+  --armenia-dir output/goskatalog
+```
+
 ## Run the extractor
 
 Python 3.9 or later is required.
@@ -206,10 +226,11 @@ The pipeline writes to `build/portal/`, which is not tracked. Scope, deviations 
 ```bash
 python3 -m pip install -r requirements-dev.txt
 python3 scripts/terms.py data/terms.csv
+python3 scripts/terms.py data/collections/hamshen/terms.csv
 python3 -m pytest -q
 ```
 
-The tests cover registry validation, matching behavior, false substrings, negative contexts, and end-to-end extraction, resume, and evaluation through the real command-line interfaces. They also cover thematic tagging and person confirmation, the Europeana and NEB importers against local HTTP fixtures, open-rights filtering, and image and asset downloads with truncated responses, resume, and hash verification. Portal tests build a small portal publication from real Goskatalog rows and check the pipeline stages, search, site pages, API and locales.
+The tests cover registry validation, matching behavior, false substrings, negative contexts, and end-to-end extraction, resume, evaluation, and collection building through the real command-line interfaces. They also cover thematic tagging and person confirmation, the Europeana and NEB importers against local HTTP fixtures, open-rights filtering, and image and asset downloads with truncated responses, resume, and hash verification. Portal tests build a small portal publication from real Goskatalog rows and check the pipeline stages, search, site pages, API and locales.
 
 ## Provenance and license
 
